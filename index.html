@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Perímetros</title>
+<style>
+  :root {
+    --azul: #1e90ff;
+    --roxo: #8e2de2;
+    --rosa: #ff6ec7;
+    --amarelo: #ffcc00;
+    --verde: #00c853;
+    --cinza: #f5f5f5;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Poppins", Arial, sans-serif;
+    background: linear-gradient(135deg, var(--azul), var(--roxo));
+    color: #fff;
+    text-align: center;
+    min-height: 100vh;
+  }
+
+  h1 {
+    margin-top: 30px;
+    font-size: 2.2rem;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+  }
+
+  .container {
+    background: white;
+    border-radius: 18px;
+    padding: 30px;
+    margin: 40px auto;
+    max-width: 480px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    color: #333;
+  }
+
+  select, input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+  }
+
+  select:focus, input:focus {
+    border-color: var(--azul);
+    outline: none;
+  }
+
+  button {
+    background: linear-gradient(90deg, var(--azul), var(--roxo));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    margin-top: 15px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(90deg, var(--rosa), var(--azul));
+  }
+
+  .figura {
+    position: relative;
+    margin: 25px auto;
+    width: 200px;
+    height: 200px;
+  }
+
+  /* ---- FORMAS ---- */
+
+  .quadrado {
+    background: linear-gradient(145deg, var(--amarelo), #e6b800);
+    width: 140px; height: 140px;
+    border-radius: 10px;
+    margin: 30px auto;
+    box-shadow: 6px 6px 18px rgba(0,0,0,0.3);
+  }
+
+  .retangulo {
+    background: linear-gradient(145deg, var(--rosa), #ff2b91);
+    width: 180px; height: 100px;
+    border-radius: 8px;
+    margin: 40px auto;
+    box-shadow: 6px 6px 18px rgba(0,0,0,0.3);
+  }
+
+  .triangulo {
+    width: 0; height: 0;
+    border-left: 90px solid transparent;
+    border-right: 90px solid transparent;
+    border-bottom: 160px solid var(--roxo);
+    margin: 25px auto;
+    filter: drop-shadow(6px 6px 10px rgba(0,0,0,0.3));
+  }
+
+  .circulo {
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fff, var(--azul));
+    box-shadow: inset -6px -6px 15px rgba(0,0,0,0.2),
+                8px 8px 20px rgba(0,0,0,0.3);
+    margin: 25px auto;
+  }
+
+  .texto-resultado {
+    font-weight: bold;
+    color: var(--azul);
+    font-size: 1.2rem;
+    margin-top: 20px;
+  }
+
+  footer {
+    color: #ddd;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+  }
+
+  .subtitulo {
+    color: #eee;
+    margin-top: -10px;
+    font-size: 1rem;
+  }
+</style>
+</head>
+<body>
+
+<h1>🧮 Calculadora de Perímetros</h1>
+<p class="subtitulo">Escolha uma figura e calcule seu perímetro</p>
+
+<div class="container">
+  <select id="tipo" onchange="mostrarCampos()">
+    <option value="">-- Escolha uma figura --</option>
+    <option value="quadrado">🟨 Quadrado</option>
+    <option value="retangulo">🟩 Retângulo</option>
+    <option value="triangulo">🔺 Triângulo</option>
+    <option value="circulo">🟣 Círculo</option>
+  </select>
+
+  <div id="inputs"></div>
+
+  <div id="figura" class="figura"></div>
+
+  <button onclick="calcular()">Calcular Perímetro</button>
+  <div id="resultado" class="texto-resultado"></div>
+</div>
+
+<footer>Trabalho de Geometria • Tema: Perímetros • © 2025</footer>
+
+<script>
+function mostrarCampos() {
+  const tipo = document.getElementById("tipo").value;
+  const inputs = document.getElementById("inputs");
+  const figura = document.getElementById("figura");
+  const resultado = document.getElementById("resultado");
+
+  inputs.innerHTML = "";
+  figura.innerHTML = "";
+  resultado.innerHTML = "";
+
+  if (tipo === "quadrado") {
+    inputs.innerHTML = 'Lado: <input id="lado" type="number" placeholder="Digite o lado">';
+    figura.innerHTML = '<div class="quadrado"></div>';
+  }
+  else if (tipo === "retangulo") {
+    inputs.innerHTML = 'Base: <input id="base" type="number"> Altura: <input id="altura" type="number">';
+    figura.innerHTML = '<div class="retangulo"></div>';
+  }
+  else if (tipo === "triangulo") {
+    inputs.innerHTML = 'Base: <input id="base" type="number"> Altura: <input id="altura" type="number">';
+    figura.innerHTML = '<div class="triangulo"></div>';
+  }
+  else if (tipo === "circulo") {
+    inputs.innerHTML = 'Raio: <input id="raio" type="number">';
+    figura.innerHTML = '<div class="circulo"></div>';
+  }
+}
+
+function calcular() {
+  const tipo = document.getElementById("tipo").value;
+  const resultado = document.getElementById("resultado");
+  let perimetro = 0;
+
+  if (tipo === "quadrado") {
+    const lado = parseFloat(document.getElementById("lado").value);
+    if (!lado) return alerta();
+    perimetro = 4 * lado;
+    resultado.innerHTML = `Perímetro do quadrado = ${perimetro.toFixed(2)} unidades`;
+  }
+  else if (tipo === "retangulo") {
+    const b = parseFloat(document.getElementById("base").value);
+    const h = parseFloat(document.getElementById("altura").value);
+    if (!b || !h) return alerta();
+    perimetro = 2 * (b + h);
+    resultado.innerHTML = `Perímetro do retângulo = ${perimetro.toFixed(2)} unidades`;
+  }
+  else if (tipo === "triangulo") {
+    const b = parseFloat(document.getElementById("base").value);
+    const h = parseFloat(document.getElementById("altura").value);
+    if (!b || !h) return alerta();
+    const lado1 = parseFloat(prompt("Digite o lado 1"));
+    const lado2 = parseFloat(prompt("Digite o lado 2"));
+    perimetro = b + lado1 + lado2;
+    resultado.innerHTML = `Perímetro do triângulo = ${perimetro.toFixed(2)} unidades`;
+  }
+  else if (tipo === "circulo") {
+    const r = parseFloat(document.getElementById("raio").value);
+    if (!r) return alerta();
+    perimetro = 2 * Math.PI * r;
+    resultado.innerHTML = `Perímetro do círculo = ${perimetro.toFixed(2)} unidades`;
+  }
+}
+
+function alerta() {
+  document.getElementById("resultado").innerHTML = "⚠️ Preencha todos os campos corretamente!";
+}
+</script>
+
+</body>
+</html>
