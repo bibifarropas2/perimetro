@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Perímetro</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #e8f0ff, #f7fbff);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 20px;
+    color: #333;
+  }
+  h1 { color: #004aad; margin-bottom: 10px; }
+  p.subtitulo { color: #666; margin-bottom: 30px; }
+  .card {
+    background: white; width: 100%; max-width: 420px;
+    padding: 25px; border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  select, input {
+    width: 80%; margin: 8px 0; padding: 10px;
+    border: 1px solid #ccc; border-radius: 10px; font-size: 15px;
+  }
+  button {
+    width: 85%; background-color: #004aad; color: white;
+    border: none; border-radius: 10px;
+    padding: 12px; margin-top: 10px; cursor: pointer;
+    font-size: 16px; font-weight: 600; transition: all 0.3s ease;
+  }
+  button:hover { background-color: #00337a; transform: scale(1.03); }
+  #resultado {
+    background: #f8faff; margin-top: 20px; padding: 15px;
+    border-radius: 10px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+    min-height: 30px; transition: all 0.3s ease;
+  }
+  .fade { animation: fadeIn 0.4s ease-in-out; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  footer { margin-top: 40px; color: #777; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h1>Calculadora de Perímetro</h1>
+<p class="subtitulo">Figuras planas e sólidos geométricos</p>
+
+<div class="card">
+  <select id="figura" onchange="mostrarCampos()">
+    <option value="">-- Escolha uma figura --</option>
+    <option value="quadrado">Quadrado</option>
+    <option value="retangulo">Retângulo</option>
+    <option value="triangulo">Triângulo</option>
+    <option value="circulo">Círculo</option>
+    <option value="paralelepipedo">Paralelepípedo</option>
+    <option value="cilindro">Cilindro</option>
+    <option value="esfera">Esfera</option>
+  </select>
+
+  <div id="campos"></div>
+
+  <button onclick="calcular()">Calcular Perímetro</button>
+  <button onclick="limpar()">Limpar</button>
+
+  <div id="resultado"></div>
+</div>
+
+<footer>Trabalho de Geometria — Tema: Perímetro | Aluna: Beatriz</footer>
+
+<script>
+function mostrarCampos() {
+  const figura = document.getElementById("figura").value;
+  const campos = document.getElementById("campos");
+  campos.innerHTML = "";
+
+  if (figura === "quadrado") campos.innerHTML = '<input id="lado" type="number" placeholder="Lado (cm)">';
+  else if (figura === "retangulo") campos.innerHTML = '<input id="base" type="number" placeholder="Base (cm)"> <input id="altura" type="number" placeholder="Altura (cm)">';
+  else if (figura === "triangulo") campos.innerHTML = '<input id="a" type="number" placeholder="Lado A (cm)"> <input id="b" type="number" placeholder="Lado B (cm)"> <input id="c" type="number" placeholder="Lado C (cm)">';
+  else if (figura === "circulo") campos.innerHTML = '<input id="raio" type="number" placeholder="Raio (cm)">';
+  else campos.innerHTML = '<p style="color:#555;font-size:15px;">Esta figura não possui perímetro.</p>';
+}
+
+function calcular() {
+  const figura = document.getElementById("figura").value;
+  let perimetro = 0, texto = "";
+
+  if (figura === "quadrado") {
+    const lado = parseFloat(document.getElementById("lado").value);
+    if (isNaN(lado)) return alerta("Preencha o lado corretamente!");
+    perimetro = 4 * lado;
+    texto = `O perímetro do quadrado é <b>${perimetro.toFixed(2)} cm</b>`;
+  } else if (figura === "retangulo") {
+    const base = parseFloat(document.getElementById("base").value);
+    const altura = parseFloat(document.getElementById("altura").value);
+    if (isNaN(base) || isNaN(altura)) return alerta("Preencha base e altura corretamente!");
+    perimetro = 2 * (base + altura);
+    texto = `O perímetro do retângulo é <b>${perimetro.toFixed(2)} cm</b>`;
+  } else if (figura === "triangulo") {
+    const a = parseFloat(document.getElementById("a").value);
+    const b = parseFloat(document.getElementById("b").value);
+    const c = parseFloat(document.getElementById("c").value);
+    if (isNaN(a) || isNaN(b) || isNaN(c)) return alerta("Preencha todos os lados corretamente!");
+    perimetro = a + b + c;
+    texto = `O perímetro do triângulo é <b>${perimetro.toFixed(2)} cm</b>`;
+  } else if (figura === "circulo") {
+    const raio = parseFloat(document.getElementById("raio").value);
+    if (isNaN(raio)) return alerta("Preencha o raio corretamente!");
+    perimetro = 2 * Math.PI * raio;
+    texto = `O perímetro (circunferência) é <b>${perimetro.toFixed(2)} cm</b>`;
+  } else {
+    texto = "Perímetro não aplicável a esta figura.";
+  }
+
+  document.getElementById("resultado").innerHTML = texto;
+  document.getElementById("resultado").classList.add("fade");
+}
+
+function alerta(msg) {
+  document.getElementById("resultado").innerHTML = `<span style="color:red;">${msg}</span>`;
+}
+
+function limpar() {
+  document.getElementById("figura").value = "";
+  document.getElementById("campos").innerHTML = "";
+  document.getElementById("resultado").innerHTML = "";
+}
+</script>
+</body>
+</html>
